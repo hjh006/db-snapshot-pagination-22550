@@ -1,0 +1,41 @@
+=== STARTER (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/starter) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 0/16 (0.00/36.00) | edge: 4/20 (2.80/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 10/42 | automated_score: 12.80/60.00
+  failed_cases (32):
+    - [core] core_split_insert_before_cursor: results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 7, 'row_id': 'r07'}, 'value': 'v07'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r20'}, 'value': 'v20'}]
+    - [core] core_split_insert_at_boundary: results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 21, 'row_id': 'r21'}, 'value': 'v21'}, {'key': {'partition_key': 'p1', 'sort_key': 25, 'row_id': 'r25'}, 'value': 'v25'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r30'}, 'value': 'v30'}, {'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r40'}, 'value': 'v40'}]
+    - [core] core_cascading_splits_multi_page: results[13].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 70, 'row_id': 'r07'}, 'value': 'init-7'}, {'key': {'partition_key': 'p1', 'sort_key': 75, 'row_id': 'x9'}, 'value': 'n9'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 70, 'row_id': 'r07'}, 'value': 'init-7'}, {'key': {'partition_key': 'p1', 'sort_key': 80, 'row_id': 'r08'}, 'value': 'init-8'}]
+    - [core] core_concurrent_split_desc: results[8].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r04'}, 'value': 'v4'}, {'key': {'partition_key': 'p1', 'sort_key': 38, 'row_id': 'n5'}, 'value': 'new5'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r04'}, 'value': 'v4'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r03'}, 'value': 'v3'}]
+    - [core] core_snapshot_isolation_inserts: results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'phantom-autocommit'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]
+    - [core] core_snapshot_isolation_updates_deletes: results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'updated-3'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'orig-3'}, {'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r4'}, 'value': 'orig-4'}]
+    - [core] core_multiple_concurrent_snapshots: results[6].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2@2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3@5'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1@1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2@1'}]
+    - [core] core_ryow_insert_and_update: results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'old-10'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'old-30'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'old-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'new-20'}]
+    - [core] core_ryow_delete_shadowing: results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]
+    - [core] core_ryow_isolation_across_txs: results[8].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'base-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'base-20'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 't1-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'base-20'}]
+    ... and 22 more
+  blockers (2): B2: Core cases incomplete (0/16); B3: Edge cases incomplete (4/20)
+
+=== SOLUTION (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/solution) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 16/16 (36.00/36.00) | edge: 20/20 (14.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 42/42 | automated_score: 60.00/60.00
+  blockers: 0
+
+=== MUTANT (/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_jb_edile/mutant) ===
+  base_tests=PASS | cand_tests=N/A | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 15/16 (33.75/36.00) | edge: 19/20 (13.30/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 40/42 | automated_score: 57.05/60.00
+  mutant (drop_tx_command_id_snapshot_fence): CAUGHT | failed=['core_ryow_halloween_command_id', 'edge_ryow_multiple_overwrites']
+  failed_cases (2):
+    - [core] core_ryow_halloween_command_id: results[7].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'after-open-update'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]
+    - [edge] edge_ryow_multiple_overwrites: results[6].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v4'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v3'}]
+  blockers (2): B2: Core cases incomplete (15/16); B3: Edge cases incomplete (19/20)
+
+=== TRIAL (/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/trial) ===
+  base_tests=PASS | cand_tests=PASS | cli_smoke=PASS | determinism=PASS | immutability=PASS
+  groups: core: 16/16 (36.00/36.00) | edge: 20/20 (14.00/14.00) | legacy: 6/6 (10.00/10.00)
+  hidden_cases: 42/42 | automated_score: 60.00/60.00
+  blockers: 0
+
+OVERALL VERIFICATION: PASS

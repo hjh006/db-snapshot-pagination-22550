@@ -1,0 +1,54 @@
+{
+  "target": "solution",
+  "benchmark_id": "db-snapshot-pagination-22550",
+  "automated_score": 60.0,
+  "automated_max": 60.0,
+  "rubric_scores": {
+    "Q1_root_cause_and_architecture": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "Fixes all 5 kernel root causes at the architectural level: key-fenced B+Tree seeks, snapshot_ts version lookup, CommandId-pinned two-way RYOW merge, partition-aware 4-mode (ASC/DESC x NULLS FIRST/LAST) B+Tree iteration, and cursor-aware GC watermark."
+    },
+    "Q2_code_clarity_and_edge_safety": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Clean modular helpers (cmp_key, cmp_bound, seek_ge/gt/le/lt, _iter_tree_ordered, _scan_merged, _safe_gc_watermark), strict bool/int validation, zero input mutation, and empty-leaf-safe traversal."
+    },
+    "T1_bug_reproduction_coverage": {
+      "level": 5,
+      "points": 8.0,
+      "max_points": 8.0,
+      "evidence": "solution/test.py covers all 5 bug classes with targeted regression tests: mid-leaf and cascading splits, snapshot isolation, RYOW insert/update/delete/Halloween, 4-mode NULL ordering and exclusive bounds, and GC pinning + empty-leaf jumps."
+    },
+    "T2_edge_and_regression_depth": {
+      "level": 5,
+      "points": 6.0,
+      "max_points": 6.0,
+      "evidence": "Includes live token round-trip/stale/cross-cursor rejection, spec-mismatch non-advancement, tx-closed cursor unpinning, exact page-multiple has_more, GC shrinking active leaf, and a deterministic seeded randomized invariant test."
+    },
+    "T3_test_determinism_and_independence": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "18 standalone stdlib unittest cases with fixed seed (22550), zero external dependencies, deterministic assertions, fast execution (<0.1s)."
+    },
+    "S_modification_scope": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Strictly modifies engine.py and adds test.py + notes.md; starter/test_base.py, sample.json, and SEED.txt remain untouched."
+    },
+    "F_conventions_and_notes": {
+      "level": 5,
+      "points": 4.0,
+      "max_points": 4.0,
+      "evidence": "Python 3.9+ stdlib only with future annotations, deterministic CLI/JSON formatting, and concise root-cause notes in solution/notes.md."
+    }
+  },
+  "rubric_total": 40.0,
+  "rubric_max": 40.0,
+  "grand_total": 100.0,
+  "blockers": []
+}

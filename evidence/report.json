@@ -1,0 +1,1557 @@
+{
+  "ok": true,
+  "reports": {
+    "starter": {
+      "label": "starter",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/starter",
+      "blockers": [
+        "B2: Core cases incomplete (0/16)",
+        "B3: Edge cases incomplete (4/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_autocommit_put_and_delete (test_base.BaseEngineTests) ... ok\ntest_gc_after_cursor_close (test_base.BaseEngineTests) ... ok\ntest_input_immutability_and_cli_smoke (test_base.BaseEngineTests) ... ok\ntest_multi_page_static_asc (test_base.BaseEngineTests) ... ok\ntest_partition_filter_and_inclusive_range_asc (test_base.BaseEngineTests) ... ok\ntest_single_page_asc (test_base.BaseEngineTests) ... ok\ntest_tx_commit_and_abort (test_base.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.031s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 12.8,
+      "max_automated_score": 60.0,
+      "cases_passed": 10,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 0,
+          "total": 16,
+          "score": 0.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 4,
+          "total": 20,
+          "score": 2.8,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_split_insert_before_cursor",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 7, 'row_id': 'r07'}, 'value': 'v07'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r20'}, 'value': 'v20'}]"
+        },
+        {
+          "case_id": "core_split_insert_at_boundary",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 21, 'row_id': 'r21'}, 'value': 'v21'}, {'key': {'partition_key': 'p1', 'sort_key': 25, 'row_id': 'r25'}, 'value': 'v25'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r30'}, 'value': 'v30'}, {'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r40'}, 'value': 'v40'}]"
+        },
+        {
+          "case_id": "core_cascading_splits_multi_page",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[13].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 70, 'row_id': 'r07'}, 'value': 'init-7'}, {'key': {'partition_key': 'p1', 'sort_key': 75, 'row_id': 'x9'}, 'value': 'n9'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 70, 'row_id': 'r07'}, 'value': 'init-7'}, {'key': {'partition_key': 'p1', 'sort_key': 80, 'row_id': 'r08'}, 'value': 'init-8'}]"
+        },
+        {
+          "case_id": "core_concurrent_split_desc",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[8].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r04'}, 'value': 'v4'}, {'key': {'partition_key': 'p1', 'sort_key': 38, 'row_id': 'n5'}, 'value': 'new5'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r04'}, 'value': 'v4'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r03'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "core_snapshot_isolation_inserts",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'phantom-autocommit'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "core_snapshot_isolation_updates_deletes",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'updated-3'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'orig-3'}, {'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r4'}, 'value': 'orig-4'}]"
+        },
+        {
+          "case_id": "core_multiple_concurrent_snapshots",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[6].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2@2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3@5'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1@1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2@1'}]"
+        },
+        {
+          "case_id": "core_ryow_insert_and_update",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'old-10'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'old-30'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'old-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'new-20'}]"
+        },
+        {
+          "case_id": "core_ryow_delete_shadowing",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "core_ryow_isolation_across_txs",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[8].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'base-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'base-20'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 't1-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'base-20'}]"
+        },
+        {
+          "case_id": "core_ryow_halloween_command_id",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[3].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 15, 'row_id': 'r15'}, 'value': 'before-open'}]"
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_asc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': None, 'row_id': 'r_na'}, 'value': 'p1-null-a'}, {'key': {'partition_key': 'p1', 'sort_key': None, 'row_id': 'r_nb'}, 'value': 'p1-null-b'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'p1-10'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'p1-20'}]"
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_desc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[1].rows mismatch: actual=[{'key': {'partition_key': 'p2', 'sort_key': 5, 'row_id': 'r3'}, 'value': 'p2-5'}, {'key': {'partition_key': 'p2', 'sort_key': None, 'row_id': 'r_nc'}, 'value': 'p2-null-c'}], expected=[{'key': {'partition_key': 'p2', 'sort_key': None, 'row_id': 'r_nc'}, 'value': 'p2-null-c'}, {'key': {'partition_key': 'p2', 'sort_key': 5, 'row_id': 'r3'}, 'value': 'p2-5'}]"
+        },
+        {
+          "case_id": "core_range_bounds_inclusive_exclusive",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].has_more mismatch: actual=True, expected=False"
+        },
+        {
+          "case_id": "core_gc_respects_open_cursor_pin",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[5].effective_watermark mismatch: actual=4, expected=1"
+        },
+        {
+          "case_id": "core_empty_and_tombstone_leaves_jump",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[13].rows mismatch: actual=[], expected=[{'key': {'partition_key': 'p1', 'sort_key': 90, 'row_id': 'r09'}, 'value': 'v9'}, {'key': {'partition_key': 'p1', 'sort_key': 100, 'row_id': 'r10'}, 'value': 'v10'}]"
+        },
+        {
+          "case_id": "edge_ryow_delete_then_reinsert",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'orig'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'keep'}, {'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'reborn'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'reborn'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'keep'}]"
+        },
+        {
+          "case_id": "edge_ryow_insert_then_delete",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'base'}, {'key': {'partition_key': 'p1', 'sort_key': 15, 'row_id': 'r15'}, 'value': 'ephemeral'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'base'}]"
+        },
+        {
+          "case_id": "edge_ryow_multiple_overwrites",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[6].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v0'}, {'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v3'}, {'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v4'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "edge_ryow_boundary_key_deleted_by_other",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[8].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}, {'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r4'}, 'value': 'v4'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 25, 'row_id': 'r25'}, 'value': 't1-25'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "edge_exact_page_size_multiple",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exhausted_cursor_refetch",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_empty_table_and_empty_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_single_point_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[1].has_more mismatch: actual=True, expected=False"
+        },
+        {
+          "case_id": "edge_null_bounds_with_nulls_first_and_last",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[3].rows mismatch: actual=[], expected=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r4'}, 'value': 'int-20'}, {'key': {'partition_key': 'p1', 'sort_key': None, 'row_id': 'r1'}, 'value': 'null-1'}]"
+        },
+        {
+          "case_id": "edge_multi_partition_null_ordering_boundaries",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'a', 'sort_key': None, 'row_id': 'r1'}, 'value': 'a-n1'}, {'key': {'partition_key': 'a', 'sort_key': None, 'row_id': 'r2'}, 'value': 'a-n2'}, {'key': {'partition_key': 'a', 'sort_key': -5, 'row_id': 'r3'}, 'value': 'a--5'}], expected=[{'key': {'partition_key': 'a', 'sort_key': -5, 'row_id': 'r3'}, 'value': 'a--5'}, {'key': {'partition_key': 'a', 'sort_key': 0, 'row_id': 'r4'}, 'value': 'a-0'}, {'key': {'partition_key': 'a', 'sort_key': None, 'row_id': 'r1'}, 'value': 'a-n1'}]"
+        },
+        {
+          "case_id": "edge_negative_and_large_sort_keys",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[1].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': None, 'row_id': 'r5'}, 'value': 'null'}, {'key': {'partition_key': 'p1', 'sort_key': -1000000, 'row_id': 'r1'}, 'value': 'neg-big'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': -1000000, 'row_id': 'r1'}, 'value': 'neg-big'}, {'key': {'partition_key': 'p1', 'sort_key': -1, 'row_id': 'r2'}, 'value': 'neg-1'}]"
+        },
+        {
+          "case_id": "edge_page_size_one_under_churn",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[6].effective_watermark mismatch: actual=4, expected=1"
+        },
+        {
+          "case_id": "edge_dynamic_page_size_override",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_spec_mismatch_rejection",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[2] keys mismatch: actual=['cursor_id', 'has_more', 'next_token', 'ok', 'op', 'rows'], expected=['cursor_id', 'error', 'ok', 'op']"
+        },
+        {
+          "case_id": "edge_invalid_token_and_closed_cursor_errors",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[4] keys mismatch: actual=['cursor_id', 'has_more', 'next_token', 'ok', 'op', 'rows'], expected=['cursor_id', 'error', 'ok', 'op']"
+        },
+        {
+          "case_id": "edge_cursor_tx_closed_after_commit_and_abort",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[5] keys mismatch: actual=['cursor_id', 'has_more', 'next_token', 'ok', 'op', 'rows'], expected=['cursor_id', 'error', 'ok', 'op']"
+        },
+        {
+          "case_id": "edge_gc_up_to_ts_clamping_and_multi_version_chain",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[6].effective_watermark mismatch: actual=5, expected=4"
+        },
+        {
+          "case_id": "edge_gc_shrinks_same_leaf_mid_scan",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[], expected=[{'key': {'partition_key': 'p1', 'sort_key': 40, 'row_id': 'r4'}, 'value': 'v4'}]"
+        },
+        {
+          "case_id": "edge_tx_abort_leaves_no_trace_and_unpins_gc",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[4].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 15, 'row_id': 'r15'}, 'value': 'tmp'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 15, 'row_id': 'r15'}, 'value': 'tmp'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}]"
+        },
+        {
+          "case_id": "edge_read_only_tx_commit_and_gc_pin",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[5].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2b'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v1'}, {'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}]"
+        },
+        {
+          "case_id": "legacy_single_page_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_page_static_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_autocommit_put_and_delete",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_tx_commit_and_abort",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_partition_and_inclusive_range_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_close_cursor_then_gc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "solution": {
+      "label": "solution",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/solution",
+      "blockers": [],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_autocommit_put_and_delete (test_base.BaseEngineTests) ... ok\ntest_gc_after_cursor_close (test_base.BaseEngineTests) ... ok\ntest_input_immutability_and_cli_smoke (test_base.BaseEngineTests) ... ok\ntest_multi_page_static_asc (test_base.BaseEngineTests) ... ok\ntest_partition_filter_and_inclusive_range_asc (test_base.BaseEngineTests) ... ok\ntest_single_page_asc (test_base.BaseEngineTests) ... ok\ntest_tx_commit_and_abort (test_base.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.032s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_01_leaf_split_before_cursor_no_skips_or_dups (test.SolutionRegressionTests) ... ok\ntest_02_cascading_splits_multi_level_asc_and_desc (test.SolutionRegressionTests) ... ok\ntest_03_snapshot_isolation_blocks_phantoms_updates_and_deletes (test.SolutionRegressionTests) ... ok\ntest_04_ryow_insert_update_delete_no_duplicates (test.SolutionRegressionTests) ... ok\ntest_05_ryow_delete_then_reinsert_and_insert_then_delete (test.SolutionRegressionTests) ... ok\ntest_06_ryow_halloween_command_id_fence (test.SolutionRegressionTests) ... ok\ntest_07_ryow_uncommitted_partition_absent_in_tree (test.SolutionRegressionTests) ... ok\ntest_08_nulls_first_and_last_in_asc_and_desc (test.SolutionRegressionTests) ... ok\ntest_09_inclusive_exclusive_bounds_and_null_bounds (test.SolutionRegressionTests) ... ok\ntest_10_gc_watermark_pins_open_cursors_and_active_txs (test.SolutionRegressionTests) ... ok\ntest_11_empty_and_tombstone_leaves_skip_both_directions (test.SolutionRegressionTests) ... ok\ntest_12_gc_shrinks_active_leaf_mid_scan (test.SolutionRegressionTests) ... ok\ntest_13_exact_has_more_on_page_multiple_and_refetch (test.SolutionRegressionTests) ... ok\ntest_14_live_token_roundtrip_stale_and_cross_cursor_rejection (test.SolutionRegressionTests) ... ok\ntest_15_spec_mismatch_does_not_advance_cursor (test.SolutionRegressionTests) ... ok\ntest_16_tx_closed_cursor_error_and_gc_unpin (test.SolutionRegressionTests) ... ok\ntest_17_error_code_validation_and_bool_page_size (test.SolutionRegressionTests) ... ok\ntest_18_deterministic_randomized_pagination_invariants (test.SolutionRegressionTests) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.003s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 60.0,
+      "max_automated_score": 60.0,
+      "cases_passed": 42,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 16,
+          "total": 16,
+          "score": 36.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 20,
+          "total": 20,
+          "score": 14.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_split_insert_before_cursor",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_split_insert_at_boundary",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_cascading_splits_multi_page",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_concurrent_split_desc",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_inserts",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_updates_deletes",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_multiple_concurrent_snapshots",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_insert_and_update",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_delete_shadowing",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_isolation_across_txs",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_halloween_command_id",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_asc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_desc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_range_bounds_inclusive_exclusive",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_gc_respects_open_cursor_pin",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_empty_and_tombstone_leaves_jump",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_delete_then_reinsert",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_insert_then_delete",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_multiple_overwrites",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_boundary_key_deleted_by_other",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exact_page_size_multiple",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exhausted_cursor_refetch",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_empty_table_and_empty_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_single_point_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_null_bounds_with_nulls_first_and_last",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_multi_partition_null_ordering_boundaries",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_negative_and_large_sort_keys",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_page_size_one_under_churn",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_dynamic_page_size_override",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_spec_mismatch_rejection",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_invalid_token_and_closed_cursor_errors",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_tx_closed_after_commit_and_abort",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_up_to_ts_clamping_and_multi_version_chain",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_shrinks_same_leaf_mid_scan",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_abort_leaves_no_trace_and_unpins_gc",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_only_tx_commit_and_gc_pin",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_single_page_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_page_static_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_autocommit_put_and_delete",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_tx_commit_and_abort",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_partition_and_inclusive_range_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_close_cursor_then_gc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    },
+    "mutant": {
+      "label": "mutant",
+      "candidate_dir": "/var/folders/lg/kkgs281s5clcv5svq0s11qz00000gn/T/b6_mutant_sky16wtq/mutant",
+      "blockers": [
+        "B2: Core cases incomplete (15/16)",
+        "B3: Edge cases incomplete (19/20)"
+      ],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_autocommit_put_and_delete (test_base.BaseEngineTests) ... ok\ntest_gc_after_cursor_close (test_base.BaseEngineTests) ... ok\ntest_input_immutability_and_cli_smoke (test_base.BaseEngineTests) ... ok\ntest_multi_page_static_asc (test_base.BaseEngineTests) ... ok\ntest_partition_filter_and_inclusive_range_asc (test_base.BaseEngineTests) ... ok\ntest_single_page_asc (test_base.BaseEngineTests) ... ok\ntest_tx_commit_and_abort (test_base.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.030s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": false,
+        "ok": true,
+        "returncode": 0,
+        "output": ""
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 57.05,
+      "max_automated_score": 60.0,
+      "cases_passed": 40,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 15,
+          "total": 16,
+          "score": 33.75,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 19,
+          "total": 20,
+          "score": 13.3,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_split_insert_before_cursor",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_split_insert_at_boundary",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_cascading_splits_multi_page",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_concurrent_split_desc",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_inserts",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_updates_deletes",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_multiple_concurrent_snapshots",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_insert_and_update",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_delete_shadowing",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_isolation_across_txs",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_halloween_command_id",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": false,
+          "first_diff": "results[7].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'after-open-update'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 20, 'row_id': 'r2'}, 'value': 'v2'}, {'key': {'partition_key': 'p1', 'sort_key': 30, 'row_id': 'r3'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_asc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_desc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_range_bounds_inclusive_exclusive",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_gc_respects_open_cursor_pin",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_empty_and_tombstone_leaves_jump",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_delete_then_reinsert",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_insert_then_delete",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_multiple_overwrites",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": false,
+          "first_diff": "results[6].rows mismatch: actual=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v4'}], expected=[{'key': {'partition_key': 'p1', 'sort_key': 10, 'row_id': 'r1'}, 'value': 'v3'}]"
+        },
+        {
+          "case_id": "edge_ryow_boundary_key_deleted_by_other",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exact_page_size_multiple",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exhausted_cursor_refetch",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_empty_table_and_empty_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_single_point_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_null_bounds_with_nulls_first_and_last",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_multi_partition_null_ordering_boundaries",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_negative_and_large_sort_keys",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_page_size_one_under_churn",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_dynamic_page_size_override",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_spec_mismatch_rejection",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_invalid_token_and_closed_cursor_errors",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_tx_closed_after_commit_and_abort",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_up_to_ts_clamping_and_multi_version_chain",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_shrinks_same_leaf_mid_scan",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_abort_leaves_no_trace_and_unpins_gc",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_only_tx_commit_and_gc_pin",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_single_page_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_page_static_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_autocommit_put_and_delete",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_tx_commit_and_abort",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_partition_and_inclusive_range_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_close_cursor_then_gc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ],
+      "mutation_name": "drop_tx_command_id_snapshot_fence",
+      "mutation_caught": true,
+      "failed_case_ids": [
+        "core_ryow_halloween_command_id",
+        "edge_ryow_multiple_overwrites"
+      ]
+    },
+    "trial": {
+      "label": "trial",
+      "candidate_dir": "/Users/simon/.gemini/antigravity/scratch/clawhunt-b6/db-snapshot-pagination-22550/trial",
+      "blockers": [],
+      "base_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_autocommit_put_and_delete (test_base.BaseEngineTests) ... ok\ntest_gc_after_cursor_close (test_base.BaseEngineTests) ... ok\ntest_input_immutability_and_cli_smoke (test_base.BaseEngineTests) ... ok\ntest_multi_page_static_asc (test_base.BaseEngineTests) ... ok\ntest_partition_filter_and_inclusive_range_asc (test_base.BaseEngineTests) ... ok\ntest_single_page_asc (test_base.BaseEngineTests) ... ok\ntest_tx_commit_and_abort (test_base.BaseEngineTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.029s\n\nOK"
+      },
+      "candidate_tests": {
+        "present": true,
+        "ok": true,
+        "returncode": 0,
+        "output": "test_all_four_order_modes_multi_partition_with_nulls_and_negatives (test.MVCCEngineRegressionTests) ... ok\ntest_concurrent_cascading_splits_and_deletes_mid_pagination (test.MVCCEngineRegressionTests) ... ok\ntest_consecutive_all_tombstone_and_future_leaves (test.MVCCEngineRegressionTests) ... ok\ntest_determinism_and_immutability_and_cli (test.MVCCEngineRegressionTests) ... ok\ntest_gc_pinning_empty_leaves_and_reinsert (test.MVCCEngineRegressionTests) ... ok\ntest_randomized_differential_against_oracle (test.MVCCEngineRegressionTests) ... ok\ntest_range_bounds_inclusive_exclusive_nulls_and_empty (test.MVCCEngineRegressionTests) ... ok\ntest_ryow_and_halloween_command_id (test.MVCCEngineRegressionTests) ... ok\ntest_tx_id_reuse_and_readonly_commit_and_falsy_values (test.MVCCEngineRegressionTests) ... ok\ntest_validation_order_tokens_and_no_advance_on_error (test.MVCCEngineRegressionTests) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.112s\n\nOK"
+      },
+      "cli_smoke": {
+        "ok": true,
+        "error": null
+      },
+      "determinism_ok": true,
+      "immutability_ok": true,
+      "automated_score": 60.0,
+      "max_automated_score": 60.0,
+      "cases_passed": 42,
+      "cases_total": 42,
+      "groups": {
+        "core": {
+          "passed": 16,
+          "total": 16,
+          "score": 36.0,
+          "max_score": 36.0
+        },
+        "edge": {
+          "passed": 20,
+          "total": 20,
+          "score": 14.0,
+          "max_score": 14.0
+        },
+        "legacy": {
+          "passed": 6,
+          "total": 6,
+          "score": 10.0,
+          "max_score": 10.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "core_split_insert_before_cursor",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_split_insert_at_boundary",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_cascading_splits_multi_page",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_concurrent_split_desc",
+          "group": "core",
+          "bug_class": "split_stability",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_inserts",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_snapshot_isolation_updates_deletes",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_multiple_concurrent_snapshots",
+          "group": "core",
+          "bug_class": "snapshot_isolation",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_insert_and_update",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_delete_shadowing",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_isolation_across_txs",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_ryow_halloween_command_id",
+          "group": "core",
+          "bug_class": "ryow",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_asc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_nulls_first_vs_last_desc",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_range_bounds_inclusive_exclusive",
+          "group": "core",
+          "bug_class": "ordering_bounds",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_gc_respects_open_cursor_pin",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "core_empty_and_tombstone_leaves_jump",
+          "group": "core",
+          "bug_class": "gc_tombstones",
+          "weight": 2.25,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_delete_then_reinsert",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_insert_then_delete",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_multiple_overwrites",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_ryow_boundary_key_deleted_by_other",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exact_page_size_multiple",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_exhausted_cursor_refetch",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_empty_table_and_empty_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_single_point_range",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_null_bounds_with_nulls_first_and_last",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_multi_partition_null_ordering_boundaries",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_negative_and_large_sort_keys",
+          "group": "edge",
+          "bug_class": "ordering_bounds",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_page_size_one_under_churn",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_dynamic_page_size_override",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_spec_mismatch_rejection",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_invalid_token_and_closed_cursor_errors",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_cursor_tx_closed_after_commit_and_abort",
+          "group": "edge",
+          "bug_class": "cursor_contract",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_up_to_ts_clamping_and_multi_version_chain",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_gc_shrinks_same_leaf_mid_scan",
+          "group": "edge",
+          "bug_class": "split_stability",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_tx_abort_leaves_no_trace_and_unpins_gc",
+          "group": "edge",
+          "bug_class": "ryow",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "edge_read_only_tx_commit_and_gc_pin",
+          "group": "edge",
+          "bug_class": "gc_tombstones",
+          "weight": 0.7,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_single_page_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_multi_page_static_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 2.0,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_autocommit_put_and_delete",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_tx_commit_and_abort",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_partition_and_inclusive_range_asc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        },
+        {
+          "case_id": "legacy_close_cursor_then_gc",
+          "group": "legacy",
+          "bug_class": "legacy",
+          "weight": 1.5,
+          "passed": true,
+          "first_diff": null
+        }
+      ]
+    }
+  }
+}

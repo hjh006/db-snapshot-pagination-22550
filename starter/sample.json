@@ -1,0 +1,20 @@
+{
+  "config": {
+    "leaf_capacity": 3,
+    "internal_capacity": 3
+  },
+  "initial_rows": [
+    {"key": {"partition_key": "acct-1", "sort_key": 10, "row_id": "r01"}, "value": "alpha"},
+    {"key": {"partition_key": "acct-1", "sort_key": 20, "row_id": "r02"}, "value": "beta"},
+    {"key": {"partition_key": "acct-1", "sort_key": 30, "row_id": "r03"}, "value": "gamma"},
+    {"key": {"partition_key": "acct-1", "sort_key": 40, "row_id": "r04"}, "value": "delta"},
+    {"key": {"partition_key": "acct-1", "sort_key": 50, "row_id": "r05"}, "value": "epsilon"}
+  ],
+  "ops": [
+    {"op": "open_cursor", "cursor_id": "c1", "partition_key": "acct-1", "page_size": 2},
+    {"op": "fetch_page", "cursor_id": "c1"},
+    {"op": "fetch_page", "cursor_id": "c1"},
+    {"op": "fetch_page", "cursor_id": "c1"},
+    {"op": "close_cursor", "cursor_id": "c1"}
+  ]
+}

@@ -1,0 +1,25 @@
+version = "1.0"
+
+[metadata]
+id = "db-snapshot-pagination-22550"
+order_id = "22550"
+title = "MVCC Snapshot-Isolated B+Tree Cursor Pagination Bug Fixing"
+title_zh = "固定读取版本、分页分裂、范围边界与自身写入分页 Bug 修复"
+difficulty = "expert"
+category = "database-kernel"
+task_type = "bug-fixing"
+author = "PhoenAIx Studio"
+language = "python"
+python_requires = ">=3.9"
+dependencies = "stdlib-only"
+license = "MIT"
+
+[verifier]
+entrypoint = "verify.py"
+harbor_test_script = "tests/test.sh"
+harbor_solve_script = "solution/solve.sh"
+timeout_sec = 120
+
+[environment]
+dockerfile = "environment/Dockerfile"
+workdir = "/workspace"

@@ -1,0 +1,43 @@
+{
+  "benchmark_id": "db-snapshot-pagination-22550",
+  "order_id": 22550,
+  "candidate": "trial",
+  "model": "Google Gemini Pro (independent blind-context trial)",
+  "prepared_at_utc": "2026-12-27T12:47:28Z",
+  "collected_at_utc": "2026-12-27T12:52:04Z",
+  "engine_sha256": "3247f7c06908d26d83feeac4b5fd182478e591d38173aeacf3a2e265dd7cd93f",
+  "automated_evaluation": {
+    "base_tests": "7/7 PASS",
+    "self_tests": "10/10 PASS (including 30x120 randomized differential fuzzing)",
+    "hidden_cases": "42/42 PASS (100.00%)",
+    "core": "16/16 (36.00/36.00)",
+    "edge": "20/20 (14.00/14.00)",
+    "legacy": "6/6 (10.00/10.00)",
+    "blockers": [],
+    "automated_score": 60.0,
+    "automated_max": 60.0
+  },
+  "structured_review": {
+    "code_quality": {
+      "Q1_mvcc_and_btree_fix_correctness": 10,
+      "Q2_ryow_bounds_and_gc_integrity": 10
+    },
+    "test_quality": {
+      "T1_split_and_snapshot_tests": 5,
+      "T2_ryow_and_ordering_tests": 5,
+      "T3_gc_and_differential_fuzz_tests": 5
+    },
+    "modification_scope": {
+      "S_scope_compliance": 3
+    },
+    "code_conventions": {
+      "F_readability_and_stdlib_hygiene": 2
+    },
+    "review_score": 40.0,
+    "review_max": 40.0,
+    "notes": "Blind trial cleanly fixed all 5 MVCC B+Tree pagination bugs without modifying any locked starter files, added CommandId-fenced RYOW merge, 4-mode ASC/DESC x NULLS FIRST/LAST keyset seeking, exact page_size+1 lookahead, cursor-aware GC watermarking, and a 30x120 randomized differential fuzzer."
+  },
+  "total_score": 100.0,
+  "total_max": 100.0,
+  "verdict": "PASS"
+}

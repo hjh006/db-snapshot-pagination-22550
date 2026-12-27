@@ -1,0 +1,14 @@
+{
+  "name": "drop_tx_command_id_snapshot_fence",
+  "description": "Single-hunk subtle kernel regression: ignores cursor.tx_write_seq when building RYOW overlay, leaking post-open writes by the same transaction (Halloween anomaly) while passing all base and legacy tests.",
+  "target_file": "engine.py",
+  "expected_min_failed_cases": 2,
+  "expected_caught_cases": [
+    "core_ryow_halloween_command_id",
+    "edge_ryow_multiple_overwrites"
+  ],
+  "hunk": {
+    "target": "        latest: Dict[CompositeKey, Tuple[bool, Any]] = {}\n        for seq, key, is_del, val in tx.writes:\n            if seq <= cursor.tx_write_seq:\n                latest[key] = (is_del, val)",
+    "replacement": "        latest: Dict[CompositeKey, Tuple[bool, Any]] = {}\n        for seq, key, is_del, val in tx.writes:\n            latest[key] = (is_del, val)"
+  }
+}
